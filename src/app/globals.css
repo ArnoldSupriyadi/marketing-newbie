@@ -1,26 +1,159 @@
-@import "tailwindcss";
+/* ============================================================
+   globals.css — Marketing Newbie
+   Neo-brutalism design system
+   ============================================================ */
 
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Variables ─────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --font-sans:    "Space Grotesk", sans-serif;
+  --font-display: "Syne", sans-serif;
+  --font-mono:    "JetBrains Mono", monospace;
+
+  --color-bg:         #f1f6f1;
+  --color-surface:    #ffffff;
+  --color-primary:    #b0f0da;
+  --color-secondary:  #6e61ff;
+  --color-accent:     #aff0d9;
+  --color-text:       #000000;
+  --color-border:     #000000;
+  --color-muted:      #6b7280;
+
+  --color-danger:     #ff6b6b;
+  --color-warning:    #ffd93d;
+  --color-success:    #b0f0da;
+
+  --shadow-neo:       4px 4px 0px #000000;
+  --shadow-neo-sm:    3px 3px 0px #000000;
+  --shadow-neo-lg:    6px 6px 0px #000000;
+  --shadow-neo-purple: 4px 4px 0px #6e61ff;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ── Base ───────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
 }
+
+/* ── Neo-brutalism utility classes ─────────────────────────── */
+@layer components {
+
+  /* Border + hard shadow */
+  .neo {
+    @apply border-2 border-black;
+    box-shadow: var(--shadow-neo);
+  }
+  .neo-sm {
+    @apply border-2 border-black;
+    box-shadow: var(--shadow-neo-sm);
+  }
+  .neo-lg {
+    @apply border-2 border-black;
+    box-shadow: var(--shadow-neo-lg);
+  }
+
+  /* Press effect — dipakai di button */
+  .neo-press {
+    @apply transition-all duration-100 active:translate-x-1 active:translate-y-1 active:shadow-none;
+  }
+
+  /* ── Buttons ─────────────────────────────────────────────── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2
+           px-5 py-2.5 font-bold text-sm
+           border-2 border-black
+           transition-all duration-100 cursor-pointer select-none;
+    box-shadow: var(--shadow-neo);
+  }
+  .btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: var(--shadow-neo-sm);
+  }
+  .btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+  }
+  .btn:disabled {
+    @apply opacity-50 cursor-not-allowed;
+    transform: none !important;
+    box-shadow: var(--shadow-neo) !important;
+  }
+
+  .btn-primary   { @apply btn bg-primary text-black; }
+  .btn-secondary { @apply btn bg-secondary text-white; }
+  .btn-danger    { @apply btn bg-danger text-white; }
+  .btn-warning   { @apply btn bg-warning text-black; }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2
+           px-5 py-2.5 font-bold text-sm
+           border-2 border-black bg-white text-black
+           transition-all duration-100 cursor-pointer select-none;
+    box-shadow: none;
+  }
+  .btn-ghost:hover  { @apply bg-gray-50; box-shadow: var(--shadow-neo-sm); }
+  .btn-ghost:active { transform: translate(2px, 2px); box-shadow: none; }
+
+  /* ── Input ───────────────────────────────────────────────── */
+  .input-neo {
+    @apply w-full px-4 py-2.5 text-sm font-medium
+           bg-white border-2 border-black
+           outline-none transition-all duration-150;
+    box-shadow: var(--shadow-neo-sm);
+  }
+  .input-neo::placeholder { @apply text-gray-400 font-normal; }
+  .input-neo:focus {
+    box-shadow: 3px 3px 0px var(--color-secondary);
+    border-color: var(--color-secondary);
+  }
+  .input-neo.error {
+    border-color: var(--color-danger);
+    box-shadow: 3px 3px 0px var(--color-danger);
+  }
+
+  /* ── Card ────────────────────────────────────────────────── */
+  .card-neo {
+    @apply bg-white border-2 border-black p-5;
+    box-shadow: var(--shadow-neo);
+  }
+  .card-neo-lg {
+    @apply bg-white border-2 border-black p-7;
+    box-shadow: var(--shadow-neo-lg);
+  }
+
+  /* ── Badge ───────────────────────────────────────────────── */
+  .badge-neo {
+    @apply inline-block px-2.5 py-0.5 text-xs font-bold border-2 border-black;
+  }
+
+  /* ── Label input ─────────────────────────────────────────── */
+  .label-neo {
+    @apply block text-sm font-bold mb-1.5 text-black;
+  }
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 8px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: #000; border: 2px solid var(--color-bg); }
+::-webkit-scrollbar-thumb:hover { background: #333; }
+
+/* ── Selection ──────────────────────────────────────────────── */
+::selection { background: var(--color-primary); color: #000; }
